@@ -74,6 +74,8 @@ export async function exportAnimatedSticker(
       "libwebp",
       "-lossless",
       "0",
+      "-compression_level",
+      "2",
       "-q:v",
       String(quality),
       "-loop",

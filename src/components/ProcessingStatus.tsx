@@ -13,7 +13,9 @@ export function ProcessingStatus({ progress, onCancel }: ProcessingStatusProps) 
       className="flex min-h-[260px] flex-col items-center justify-center rounded-2xl border border-neutral-200 bg-neutral-50 p-6 text-center dark:border-neutral-800 dark:bg-neutral-900/50"
     >
       <p className="text-base font-semibold text-neutral-900 dark:text-neutral-100">
-        Creating your sticker... {percent}%
+        {percent <= 15
+          ? `Loading video engine (first time only)... ${percent}%`
+          : `Creating your sticker... ${percent}%`}
       </p>
       <p className="mt-1 text-sm text-neutral-500 dark:text-neutral-400">
         Everything runs locally in your browser.

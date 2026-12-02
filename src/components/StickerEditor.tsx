@@ -45,9 +45,10 @@ export function StickerEditor() {
     try {
       const [{ fetchFile }, ffmpeg] = await Promise.all([
         import("@ffmpeg/util"),
-        getFFmpeg((ratio) => setProgress(0.1 + ratio * 0.7)),
+        getFFmpeg((ratio) => setProgress(0.15 + ratio * 0.7)),
       ]);
 
+      setProgress(0.15);
       await ffmpeg.writeFile(inputName, await fetchFile(file));
 
       const clipDuration = Math.max(0.1, endTime - startTime);
