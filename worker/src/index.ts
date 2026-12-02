@@ -1,5 +1,5 @@
 export interface Env {
-  STICKERS_BUCKET: R2Bucket;
+  STICKERS_KV: KVNamespace;
   WHATSAPP_VERIFY_TOKEN: string;
   WHATSAPP_ACCESS_TOKEN: string;
   WHATSAPP_PHONE_NUMBER_ID: string;
@@ -46,8 +46,8 @@ export default {
       }
 
       const code = generateCode();
-      await env.STICKERS_BUCKET.put(`${code}.webp`, body, {
-        httpMetadata: { contentType: "image/webp" },
+      await env.STICKERS_KV.put(`sticker:${code}`, body, {
+        expirationTtl: 3600,
       });
 
       return Response.json({ code }, { status: 201, headers: corsHeaders(origin) });
@@ -59,11 +59,11 @@ export default {
       if (!/^[A-Z0-9]{6}$/.test(code)) {
         return new Response("Invalid code", { status: 400 });
       }
-      const obj = await env.STICKERS_BUCKET.get(`${code}.webp`);
+      const obj = await env.STICKERS_KV.get(`sticker:${code}`, "arrayBuffer");
       if (!obj) {
         return new Response("Not found", { status: 404 });
       }
-      return new Response(obj.body, {
+      return new Response(obj, {
         headers: {
           "Content-Type": "image/webp",
           "Cache-Control": "public, max-age=3600",

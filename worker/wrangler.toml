@@ -2,9 +2,9 @@ name = "bijily-whatsapp-worker"
 main = "src/index.ts"
 compatibility_date = "2025-02-14"
 
-[[r2_buckets]]
-binding = "STICKERS_BUCKET"
-bucket_name = "bijily-stickers"
+[[kv_namespaces]]
+binding = "STICKERS_KV"
+id = "REPLACE_WITH_YOUR_KV_ID"
 
 # Set these secrets with `wrangler secret put`:
 # - WHATSAPP_VERIFY_TOKEN
