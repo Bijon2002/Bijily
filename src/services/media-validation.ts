@@ -18,7 +18,16 @@ export interface ValidationResult {
  * Validates file signature (magic bytes) for MP4, MOV, WebM, and GIF.
  */
 export async function hasValidMediaSignature(file: File): Promise<boolean> {
-  const headerBuffer = await file.slice(0, 12).arrayBuffer();
+  const slice = file.slice(0, 12);
+  const headerBuffer =
+    typeof slice.arrayBuffer === "function"
+      ? await slice.arrayBuffer()
+      : await new Promise<ArrayBuffer>((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result as ArrayBuffer);
+          reader.onerror = () => reject(reader.error);
+          reader.readAsArrayBuffer(slice);
+        });
   const bytes = new Uint8Array(headerBuffer);
   if (bytes.length < 4) {
     return false;
