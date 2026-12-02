@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { formatFileSize } from "../utils/file-size";
 
 interface ResultPanelProps {
@@ -15,6 +16,34 @@ export function ResultPanel({
   audioSize,
   onStartOver,
 }: ResultPanelProps) {
+  const [canShareFile, setCanShareFile] = useState(false);
+
+  useEffect(() => {
+    if (typeof navigator !== "undefined" && typeof navigator.canShare === "function") {
+      try {
+        const testFile = new File([new Uint8Array([1])], "bijily-sticker.webp", {
+          type: "image/webp",
+        });
+        setCanShareFile(navigator.canShare({ files: [testFile] }));
+      } catch {
+        setCanShareFile(false);
+      }
+    }
+  }, []);
+
+  const handleShare = async () => {
+    try {
+      const res = await fetch(stickerUrl);
+      const blob = await res.blob();
+      const file = new File([blob], "bijily-sticker.webp", { type: "image/webp" });
+      await navigator.share({
+        files: [file],
+        title: "Bijily Sticker",
+      });
+    } catch {
+      // User cancelled share or share failed
+    }
+  };
   return (
     <div className="flex flex-col items-center rounded-2xl border border-neutral-200 bg-neutral-50 p-6 text-center dark:border-neutral-800 dark:bg-neutral-900/50">
       <div className="aspect-square w-48 overflow-hidden rounded-xl border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-950">
@@ -39,6 +68,16 @@ export function ResultPanel({
         >
           Download sticker
         </a>
+
+        {canShareFile ? (
+          <button
+            type="button"
+            onClick={() => void handleShare()}
+            className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-emerald-600 bg-white px-5 py-2.5 text-sm font-semibold text-emerald-700 hover:bg-emerald-50 dark:bg-neutral-900 dark:text-emerald-400 dark:hover:bg-neutral-800"
+          >
+            Share sticker
+          </button>
+        ) : null}
 
         {audioUrl ? (
           <a
