@@ -1,12 +1,23 @@
+import { Header } from "./components/Header";
+import { Hero } from "./components/Hero";
+import { UploadZone } from "./components/UploadZone";
+import { HowItWorks } from "./components/HowItWorks";
+import { Faq } from "./components/Faq";
+import { Footer } from "./components/Footer";
+
 export function App() {
   return (
-    <main className="min-h-screen bg-white text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100">
-      <div className="mx-auto max-w-3xl px-4 py-12">
-        <h1 className="text-3xl font-bold tracking-tight">Bijily</h1>
-        <p className="mt-2 text-neutral-600 dark:text-neutral-400">
-          Turn any video clip into an animated sticker, with its sound saved separately.
-        </p>
-      </div>
-    </main>
+    <div className="min-h-screen bg-white text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100">
+      <Header />
+      <main className="mx-auto max-w-3xl px-4 py-10 sm:py-14">
+        <Hero />
+        <section aria-label="Sticker maker tool" className="mt-8">
+          <UploadZone onFileSelect={() => {}} error={null} />
+        </section>
+        <HowItWorks />
+        <Faq />
+      </main>
+      <Footer />
+    </div>
   );
 }
